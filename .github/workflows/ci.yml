@@ -1,55 +1,74 @@
 name: CI
 
 on:
-  pull_request:
   push:
+    branches: [ main ]
+  pull_request:
     branches: [ main ]
 
 jobs:
-  scan_ruby:
+  setup:
     runs-on: ubuntu-latest
-
+    outputs:
+      ruby-cache: ${{ steps.setup-ruby.outputs.cache-hit }}
+      node-cache: ${{ steps.setup-node.outputs.cache-hit }}
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v3
 
-      - name: Set up Ruby
+      # Setup Ruby
+      - name: Setup Ruby
+        id: setup-ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: .ruby-version
+          ruby-version: 3.2
           bundler-cache: true
 
-      - name: Scan for common Rails security vulnerabilities using static analysis
+      # Setup Node and Yarn
+      - name: Setup Node
+        id: setup-node
+        uses: actions/setup-node@v3
+        with:
+          node-version: 20
+
+      # Install dependencies
+      - name: Install Ruby dependencies
+        run: bundle install
+
+      - name: Install JS dependencies
+        run: yarn install --check-files
+
+  scan_ruby:
+    runs-on: ubuntu-latest
+    needs: setup
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Scan Rails security vulnerabilities
         run: bin/brakeman --no-pager
 
   scan_js:
     runs-on: ubuntu-latest
-
+    needs: setup
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v3
 
-      - name: Set up Ruby
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: .ruby-version
-          bundler-cache: true
-
-      - name: Scan for security vulnerabilities in JavaScript dependencies
+      - name: Scan JS security vulnerabilities
         run: bin/importmap audit
 
   lint:
     runs-on: ubuntu-latest
+    needs: setup
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v3
 
-      - name: Set up Ruby
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: .ruby-version
-          bundler-cache: true
+      # Run linters
+      - name: Run RuboCop
+        run: bundle exec rubocop
 
-      - name: Lint code for consistent style
-        run: bin/rubocop -f github
-
+      - name: Run ESLint
+        if: fileExists('package.json')
+        run: yarn lint
