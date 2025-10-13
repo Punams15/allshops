@@ -49,6 +49,9 @@ group :development, :test do
 
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
+
+  # Add core RuboCop for CI and local linting
+  gem "rubocop", require: false
 end
 
 group :development do
@@ -57,3 +60,4 @@ group :development do
 end
 
 gem "tailwindcss-rails", "~> 4.3"
+

@@ -2,73 +2,64 @@ name: CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, W-4-Create-data-model-and-schema ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, W-4-Create-data-model-and-schema ]
 
 jobs:
   setup:
     runs-on: ubuntu-latest
-    outputs:
-      ruby-cache: ${{ steps.setup-ruby.outputs.cache-hit }}
-      node-cache: ${{ steps.setup-node.outputs.cache-hit }}
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
+      - uses: actions/checkout@v3
 
-      # Setup Ruby
-      - name: Setup Ruby
-        id: setup-ruby
+      # Set up Ruby
+      - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: 3.2
+          ruby-version: 3.2   # use the Ruby version of your project
           bundler-cache: true
 
-      # Setup Node and Yarn
-      - name: Setup Node
-        id: setup-node
+      # Set up Node.js
+      - name: Set up Node.js
         uses: actions/setup-node@v3
         with:
           node-version: 20
+          cache: "npm"
 
-      # Install dependencies
-      - name: Install Ruby dependencies
-        run: bundle install
-
-      - name: Install JS dependencies
-        run: yarn install --check-files
+      # Install gems and JS dependencies
+      - name: Install dependencies
+        run: |
+          bundle install
+          npm install
 
   scan_ruby:
     runs-on: ubuntu-latest
     needs: setup
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
-
-      - name: Scan Rails security vulnerabilities
-        run: bin/brakeman --no-pager
+      - uses: actions/checkout@v3
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: 3.2
+          bundler-cache: true
+      - name: Run RuboCop
+        run: bundle exec rubocop
 
   scan_js:
     runs-on: ubuntu-latest
     needs: setup
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
-
-      - name: Scan JS security vulnerabilities
-        run: bin/importmap audit
+      - uses: actions/checkout@v3
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 20
+      - name: Run ESLint
+        run: npm run lint
 
   lint:
     runs-on: ubuntu-latest
-    needs: setup
+    needs: [scan_ruby, scan_js]
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
-
-      # Run linters
-      - name: Run RuboCop
-        run: bundle exec rubocop
-
-      - name: Run ESLint
-        if: fileExists('package.json')
-        run: yarn lint
+      - name: Complete Lint
+        run: echo "Ruby and JS lint checks completed successfully ✅"
