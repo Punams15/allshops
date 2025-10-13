@@ -9,34 +9,20 @@ on:
 jobs:
   setup:
     runs-on: ubuntu-latest
-    outputs:
-      ruby-cache: ${{ steps.setup-ruby.outputs.cache-hit }}
-      node-cache: ${{ steps.setup-node.outputs.cache-hit }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
 
       # Setup Ruby
       - name: Setup Ruby
-        id: setup-ruby
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: 3.2
           bundler-cache: true
 
-      # Setup Node and Yarn
-      - name: Setup Node
-        id: setup-node
-        uses: actions/setup-node@v3
-        with:
-          node-version: 20
-
-      # Install dependencies
+      # Install Ruby dependencies
       - name: Install Ruby dependencies
         run: bundle install
-
-      - name: Install JS dependencies
-        run: yarn install --check-files
 
   scan_ruby:
     runs-on: ubuntu-latest
@@ -46,7 +32,7 @@ jobs:
         uses: actions/checkout@v3
 
       - name: Scan Rails security vulnerabilities
-        run: bin/brakeman --no-pager
+        run: bundle exec brakeman --no-pager
 
   scan_js:
     runs-on: ubuntu-latest
@@ -65,10 +51,5 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v3
 
-      # Run linters
       - name: Run RuboCop
         run: bundle exec rubocop
-
-      - name: Run ESLint
-        if: fileExists('package.json')
-        run: yarn lint
