@@ -372,7 +372,11 @@ DEPENDENCIES
   propshaft
   puma (>= 5.0)
   rails (~> 8.0.3)
+<<<<<<< HEAD
   rspec-rails (~> 6.0)
+=======
+  rubocop
+>>>>>>> W-4-Create-data-model-and-schema
   rubocop-rails-omakase
   solid_cable
   solid_cache

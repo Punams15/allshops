@@ -50,8 +50,13 @@ group :development, :test do
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
 
+<<<<<<< HEAD
   # RSpec for testing
   gem "rspec-rails", "~> 6.0"
+=======
+  # Add core RuboCop for CI and local linting
+  gem "rubocop", require: false
+>>>>>>> W-4-Create-data-model-and-schema
 end
 
 group :development do
