@@ -1,0 +1,30 @@
+{
+  "name": "allshops",
+  "version": "1.0.0",
+  "description": "This README would normally document whatever steps are necessary to get the application up and running.",
+  "main": "index.js",
+  "directories": {
+    "lib": "lib"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "lint": "eslint app/javascript/**/*.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Punams15/allshops.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Punams15/allshops/issues"
+  },
+  "homepage": "https://github.com/Punams15/allshops#readme",
+  "devDependencies": {
+    "@eslint/js": "^9.37.0",
+    "eslint": "^9.37.0",
+    "globals": "^16.4.0"
+  }
+}
