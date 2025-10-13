@@ -49,6 +49,9 @@ group :development, :test do
 
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
+
+  # RSpec for testing
+  gem "rspec-rails", "~> 6.0"
 end
 
 group :development do
@@ -57,3 +60,4 @@ group :development do
 end
 
 gem "tailwindcss-rails", "~> 4.3"
+
