@@ -1,0 +1,58 @@
+<nav class="bg-white border-b shadow-sm">
+  <div class="flex items-center justify-between px-6 py-3">
+
+    <!-- Left: Logo + Categories -->
+    <div class="flex items-center space-x-4">
+      <%= link_to root_path, class: "flex items-center text-3xl font-serif text-orange-600" do %>
+        Allshops
+      <% end %>
+      <button class="flex items-center text-gray-700 hover:text-black text-sm">
+        <i class="fa-solid fa-bars mr-1"></i> Categories
+      </button>
+    </div>
+
+    <!-- Center: Search bar -->
+    <div class="flex-1 mx-6">
+      <%= form_with url: products_path, method: :get, local: true, class: "flex w-full" do %>
+        <input 
+          type="text"
+          name="q"
+          value="<%= params[:q] %>"
+          placeholder="Search for anything"
+          class="w-full border border-gray-300 rounded-l-full px-4 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-orange-500"
+        />
+        <button type="submit" class="bg-orange-500 hover:bg-orange-600 text-white px-4 rounded-r-full">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      <% end %>
+    </div>
+
+    <!-- Right: Auth links + icons -->
+    <div class="flex items-center space-x-4 text-gray-700">
+      <% if user_signed_in? %>
+        <%= link_to "Your Shops", shops_path, class: "text-sm hover:underline" %>
+        <%= link_to "Sign out", destroy_user_session_path, method: :delete, class: "text-sm hover:underline" %>
+      <% else %>
+        <%= link_to "Sign in", new_user_session_path, class: "text-sm hover:underline" %>
+      <% end %>
+
+      <!-- Icons -->
+      <%= link_to "#", class: "text-xl hover:text-black" do %>
+        <i class="fa-regular fa-user"></i>
+      <% end %>
+      <%= link_to "#", class: "text-xl hover:text-black" do %>
+        <i class="fa-solid fa-cart-shopping"></i>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- Bottom category links -->
+  <div class="flex justify-center space-x-6 py-2 text-sm text-gray-700 border-t">
+    <a href="#" class="hover:text-black">Gifts</a>
+    <a href="#" class="hover:text-black">Last-Minute Halloween</a>
+    <a href="#" class="hover:text-black">Home Favorites</a>
+    <a href="#" class="hover:text-black">Fashion Finds</a>
+    <a href="#" class="hover:text-black">Registry</a>
+    <a href="#" class="hover:text-black">Gift Cards</a>
+  </div>
+</nav>
